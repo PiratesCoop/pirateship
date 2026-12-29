@@ -1,8 +1,9 @@
-# 해적선 런치세션 아카이브
+# 해적선
 
-애플 디벨로퍼 아카데미 점심시간 세션의 기록입니다. https://piratescoop.github.io
+링고후크와 용감한 선원들의 이야기입니다. https://piratescoop.github.io
 
-- `data.js`: 세션, 주제, 연도 내용
+- `data.js`: 세션, 주제, 연도, 해적 명단
+- `data.en.js`: 영어 원고
 - `p/`: 포스터와 영상 화면
 - `index.html`: 화면
 

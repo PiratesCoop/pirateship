@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>해적선 런치세션 아카이브</title>
-<meta name="description" content="애플 디벨로퍼 아카데미의 점심시간, 2022년부터 2026년까지 해적선이 모은 런치세션 기록입니다.">
+<title>해적선</title>
+<meta name="description" content="링고후크와 용감한 선원들의 이야기. 해적선의 활동 기록입니다. Tales of Captain Lingo Hook and his brave crew.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="symbol.svg">
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -31,37 +31,33 @@ h2{font-size:clamp(26px,3vw,36px)}.dim{color:var(--dim)}
 <style>
 header .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding-block:14px}
 .logo{display:flex;align-items:center;gap:12px;min-height:48px}.logo img:first-child{width:48px}.logo img+img{width:128px;margin-top:5px}
-nav{display:flex;margin-inline:-10px}nav a{display:flex;align-items:center;min-height:44px;padding:0 10px;font-weight:500;text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+nav{display:flex;margin-left:-10px}nav a{display:flex;align-items:center;min-height:44px;padding:0 10px;font-weight:500;text-decoration:none}nav a:hover,nav a[aria-current]{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
+nav{flex-wrap:wrap;align-items:center}#lang{min-height:44px;margin-left:10px;padding:0 14px;font:inherit;font-weight:500;color:#fff;background:none;border:1px solid #777;cursor:pointer}#lang:hover{background:#fff;color:#000}
+@media(max-width:600px){nav a{padding:0 8px;font-size:15px}#lang{margin-left:6px;padding:0 10px;font-size:15px}}
 </style>
 <header><div class="w"><a class="logo" href="#home"><img src="symbol.svg" width="1002" height="1002" alt=""><img src="wordmark.svg" width="903" height="251" alt="Pirate Ship 해적선"></a>
-<nav aria-label="주요 메뉴"><a href="#topics">주제별</a><a href="#voyage">항로</a><a href="#all">전체 기록</a></nav></div></header>
+<nav id="nav"><a href="#home" data-n="home" data-i="nTopics"></a><a href="#voyage" data-n="voyage" data-i="nVoyage"></a><a href="#all" data-n="all" data-i="nAll"></a><a href="#about" data-n="about" data-i="nAbout"></a><button id="lang" type="button"></button></nav></div></header>
 
-<main id="home-view">
+<main id="home-view" class="view">
 <style>
-.hero{overflow:hidden;padding-block:clamp(12px,2vw,28px) clamp(40px,5vw,72px)}
-.hero .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
-.hero h1{font-size:clamp(32px,4vw,52px);margin-bottom:18px}.hero p{max-width:32em;color:#d6d6d6}.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.wall{display:grid;gap:12px;width:calc(100% + 24vw);transform:rotate(-3deg)}
-.wall div{display:flex;gap:12px;height:clamp(150px,15vw,216px)}.wall div:nth-child(2){margin-left:-28px}
-.wall a{flex:none;height:100%;aspect-ratio:var(--r);transition:transform .2s}.wall a:hover{transform:translateY(-6px)}.wall img{width:100%;height:100%;object-fit:cover}
-@media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr)}.wall{order:-1;margin-left:-10vw;width:140vw}.wall div:nth-child(3){display:none}.wall div{height:176px}}
+.home{--g:max(16px,3vw,calc((100vw - 1320px)/2 + 3vw));padding-block:clamp(14px,2.4vw,30px) clamp(30px,4vw,52px)}
+.hh{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;margin-bottom:clamp(18px,2.2vw,28px)}.hh h1{font-size:clamp(27px,3.5vw,46px)}
+.ar{display:flex;gap:6px;flex:none}.ar button{width:48px;height:48px;border:1px solid #777;background:none;color:#fff;font-size:22px;cursor:pointer}.ar button:hover:not(:disabled){background:#fff;color:#000}.ar button:disabled{opacity:.35;cursor:default}
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);padding:4px var(--g) 18px;scrollbar-width:thin;scrollbar-color:#666 transparent}
+.tc{flex:none;display:flex;flex-direction:column;width:min(82vw,344px);background:var(--up);scroll-snap-align:start}
+.tc .im{display:block;aspect-ratio:16/10;overflow:hidden;background:#000}.tc .im img{width:100%;height:100%;object-fit:cover;object-position:top}
+.tc .hd{display:block;text-decoration:none;padding:16px 18px 14px}.tc h2{font-size:23px;line-height:1.28}.tc .hd p{margin-top:5px;font-size:14px;line-height:1.5;color:var(--dim)}.tc .im:hover+.hd h2,.tc .hd:hover h2{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.tc ul{margin:0 18px}.tc li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4;text-decoration:none}.tc li a:hover b{text-decoration:underline;text-underline-offset:4px}.tc li b{font-weight:500;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.tc li small{font-size:13px;color:var(--dim);white-space:nowrap}
+.tc .mo{display:flex;align-items:center;min-height:50px;margin:auto 18px 4px;border-top:1px solid var(--line);font-weight:700;font-size:15px;text-underline-offset:4px}
+@media(max-width:600px){.ar{display:none}}
 </style>
-<section class="hero"><div class="w"><div><h1>점심마다 뜨는 배가 있었다</h1>
-<p>애플 디벨로퍼 아카데미의 점심시간, 러너와 멘토와 전문가가 카페테리아에서 자신의 이야기를 꺼냈습니다. 2022년부터 2026년까지, 다섯 해 동안 해적선이 지나온 <span id="total"></span>개의 자리를 모았습니다.</p>
-<div class="act"><a class="btn" href="#topics">주제로 둘러보기</a><a class="btn o" href="#voyage">항로 따라가기</a></div></div>
-<div class="wall" id="wall"></div></div></section>
+<section class="home"><div class="w hh"><h1 data-i="tag"></h1><div class="ar"><button id="pv" type="button">‹</button><button id="nx" type="button">›</button></div></div>
+<div class="car" id="car" tabindex="0" role="group"></div></section>
+</main>
 
+<main id="voyage-view" class="view" hidden>
 <style>
-.topics{padding-block:clamp(36px,5vw,72px);border-top:1px solid var(--line)}
-.shelf{margin-top:clamp(40px,4.5vw,60px)}.shelf:first-child{margin-top:0}
-.sh{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}.sh h2 a{text-decoration:none}.sh h2 a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-.ar{display:flex;gap:6px;flex:none}.ar button{width:44px;height:44px;border:1px solid #777;background:none;color:#fff;font-size:20px;cursor:pointer}.ar button:hover{background:#fff;color:#000}
-.row{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#666 transparent;padding-bottom:14px}.row .card{scroll-snap-align:start;max-width:86vw}
-</style>
-<section class="topics" id="topics"><div class="w" id="shelves"></div></section>
-
-<style>
-.voyage{background:#000;padding-block:clamp(36px,5vw,72px)}
+.vh{font-size:clamp(32px,4.4vw,56px)}.voyage{padding-block:clamp(14px,2.4vw,30px) clamp(36px,5vw,72px)}
 .route{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:34px;padding-top:120px}
 .route svg{position:absolute;inset:0 0 auto;width:100%;height:110px;overflow:visible}
 .route a{display:block;padding:6px 8px 6px 0;text-decoration:none}.route b{display:block;font:800 clamp(18px,2.6vw,34px)/1.2 Hahmlet,serif}.route a:hover b{text-decoration:underline;text-underline-offset:6px}
@@ -74,18 +70,37 @@ nav{display:flex;margin-inline:-10px}nav a{display:flex;align-items:center;min-h
 .se li a{display:grid;grid-template-columns:3.6em minmax(0,1fr) auto;gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}.se li:last-child a{border:0}.se li a:hover b{text-decoration:underline;text-underline-offset:4px}.se li i{grid-column:2;font-style:normal;font-size:14px;color:var(--dim)}.se li small{font-size:14px;color:var(--dim)}
 @media(max-width:760px){.se{grid-template-columns:minmax(0,1fr)}.yh{grid-template-columns:minmax(0,1fr)}.se figure img{max-width:240px}}
 </style>
-<section class="voyage" id="voyage"><div class="w"><h2>다섯 해의 항로</h2><div class="route" id="route"></div><div id="years"></div></div></section>
+<section class="voyage"><div class="w"><h1 class="vh" data-i="voyage"></h1><div class="route" id="route"></div><div id="years"></div></div></section>
 
+</main>
+
+<main id="all-view" class="view" hidden>
 <style>
-.all{padding-block:clamp(36px,5vw,72px)}
+.all{padding-block:clamp(14px,2.4vw,30px) clamp(36px,5vw,72px)}
 .tools{display:flex;flex-wrap:wrap;gap:12px 18px;margin:20px 0 22px}.tools input{flex:1 1 240px;max-width:360px;min-height:48px;padding:0 14px;font:inherit;background:#000;color:#fff;border:1px solid #888;border-radius:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:44px;padding:0 14px;font:inherit;background:none;color:#fff;border:1px solid var(--line);cursor:pointer}.chips button:hover{border-color:#fff}.chips button[aria-pressed=true]{background:#fff;color:#000;font-weight:700}
-.li a{display:grid;grid-template-columns:7em minmax(0,1fr) minmax(0,15em) 6.500em;gap:4px 18px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line);text-decoration:none}.li a:hover b{text-decoration:underline;text-underline-offset:4px}.li span{color:var(--dim);font-size:14px}.li span:last-child{text-align:right}
+.li a{display:grid;grid-template-columns:7em minmax(0,1fr) minmax(0,15em) 9.5em;gap:4px 18px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line);text-decoration:none}.li a:hover b{text-decoration:underline;text-underline-offset:4px}.li span{color:var(--dim);font-size:14px}.li span:last-child{text-align:right}
 @media(max-width:760px){.li a{grid-template-columns:minmax(0,1fr) auto}.li b{grid-column:1/-1}.li .wh{grid-column:1/-1}.li .dt{grid-row:1}.li span:last-child{grid-row:1}}
 </style>
-<section class="all" id="all"><div class="w"><h2>전체 기록</h2>
-<div class="tools"><input id="q" type="search" placeholder="제목, 연사, 내용으로 찾기" aria-label="제목, 연사, 내용으로 찾기"><div class="chips" id="chips" role="group" aria-label="기록 거르기"></div></div>
+<section class="all"><div class="w"><h1 class="vh" data-i="nAll"></h1>
+<div class="tools"><input id="q" type="search"><div class="chips" id="acts" role="group"></div></div>
+<div class="chips" id="chips" role="group" style="margin-bottom:22px"></div>
 <p class="dim" id="count" role="status" style="margin-bottom:12px"></p><div class="li" id="list"></div></div></section>
+</main>
+
+<main id="about-view" class="view" hidden>
+<style>
+.ab{padding-block:clamp(14px,2.4vw,30px) clamp(48px,6vw,88px)}
+.ab .qa{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:14px clamp(26px,5vw,76px);padding-block:clamp(26px,3.4vw,44px);border-top:1px solid var(--line)}.ab .qa:first-of-type{margin-top:clamp(22px,3vw,36px)}
+.ab .qa p{max-width:36em;font-size:clamp(18px,1.5vw,20px);line-height:1.8}
+.cy{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:6px 20px;padding-block:18px;border-top:1px solid var(--line)}.cy:first-of-type{border-top:0;padding-top:0}.cy h4{margin:0;font:800 26px/1.3 Hahmlet,serif}.cy ul{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:18px}
+.ab h3{font-size:18px;margin-bottom:22px;padding-bottom:12px;border-bottom:2px solid #fff}
+@media(max-width:760px){.ab .qa,.cy{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="w ab"><h1 class="vh" data-i="nAbout"></h1>
+<section class="qa"><h2 data-i="q1"></h2><p data-i="a1"></p></section>
+<section class="qa"><h2 data-i="q2"></h2><p data-i="a2"></p></section>
+<section class="qa"><h2 data-i="q3"></h2><div><h3 data-i="acad"></h3><div id="crew"></div></div></section></div>
 </main>
 
 <style>
@@ -106,61 +121,96 @@ nav{display:flex;margin-inline:-10px}nav a{display:flex;align-items:center;min-h
 <main id="page" hidden tabindex="-1" style="outline:0"></main>
 
 <style>footer{border-top:1px solid var(--line);padding-block:36px}footer .w{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}footer img{width:72px}footer a{display:inline-flex;align-items:center;min-height:44px;margin-left:auto}</style>
-<footer><div class="w"><img src="symbol.svg" width="1002" height="1002" alt=""><p>해적선<br><span class="dim">포항SW개발협동조합</span></p><a href="https://www.youtube.com/@PiratesCoop">유튜브 해적협동조합</a></div></footer>
+<footer><div class="w"><img src="symbol.svg" width="1002" height="1002" alt=""><p><span data-i="ship"></span><br><span class="dim" data-i="coop"></span></p><a href="https://www.youtube.com/@PiratesCoop" data-i="yt"></a></div></footer>
 
-<script src="data.js"></script>
+<script src="data.js"></script><script src="data.en.js"></script>
 <script>{
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // 외부 공개 주소에서는 유튜브를 페이지 안에서 재생합니다.
 // 외부 공개 주소에서는 일부 공개 영상을 숨기고, 다른 곳의 이미지가 섞인 포스터는 제목 부분만 보여줍니다.
 const PUB=/\.github\.io$/.test(location.hostname);
-const by=new Map(SESSIONS.map(s=>[s.id,s])),topic=new Map(TOPICS.map(t=>[t.id,t]));
+const T={
+ko:{tag:'링고후크와 용감한 선원들의 이야기',nTopics:'주제별',nVoyage:'항로',nAll:'전체 기록',nAbout:'해적선 소개',menu:'주요 메뉴',ship:'해적선',coop:'포항SW개발협동조합',yt:'유튜브 해적협동조합',
+voyage:'다섯 해의 항로',topicsList:'주제별 카드',prev:'이전 주제',next:'다음 주제',video:'영상 ',soon:'영상 준비 중',soon2:'영상을 준비하고 있습니다.',n:n=>n+'개',more:n=>`${n}개 모두 보기`,yr:y=>y+'년',
+find:'제목, 연사, 내용으로 찾기',fAct:'활동 종류로 거르기',fTopic:'주제로 거르기',all:'전체',anyTopic:'모든 주제',hasV:'영상 있음',count:n=>n+'개의 기록',none:'찾는 기록이 없습니다. 다른 이름이나 주제로 찾아보세요.',
+crew:'함께한 해적단: ',from:y=>`${y}년 세션에서 옮겨 온 기록`,see:y=>`${y}년 세션 보기`,back:y=>`${y}년 항로로`,watch:'유튜브에서 보기',part:n=>` ${n}부`,rec:'이날의 기록',same:'같은 주제',picks:'편집자의 추천',pv:'이전: ',nx:'다음: ',still:'영상 화면',poster:'포스터',serPoster:'시리즈 포스터',
+q1:'해적선이란?',a1:'어느 곳이든 법이 있고 그 법은 존중되어야 해. 하지만 배를 타고 바다를 나간다면 어떨까? 모든 걸 스스로 해야 하는 불편함은 있지만 조금은 더 자유로운 공간이 펼쳐지지. 해적선은 뭔가 신나는 걸 해 보고 싶은 사람들을 위해 만들어진 공간이야.',
+q2:'해적선에서는 무엇을 하나요?',a2:'각자가 원하는 것을 기획하고 실행하면 돼. 링고후크는 점심시간을 장악해서 아카데미에 오는 손님들이 러너들과 만날 수 있는 기회를 만들었어. 누군가는 인도네시아 러너들과 만날 수 있는 온라인 미팅을 운영하고, 누군가는 벼룩시장을 열기도 하지.',
+q3:'역대 해적 명단',acad:'아카데미'},
+en:{tag:'Tales of Captain Lingo Hook and His Brave Crew',nTopics:'Topics',nVoyage:'Voyage',nAll:'All Records',nAbout:'About',menu:'Main menu',ship:'Pirate Ship',coop:'Pohang SW Development Cooperative',yt:'Pirates Coop on YouTube',
+voyage:'Five Years at Sea',topicsList:'Topic cards',prev:'Previous topics',next:'Next topics',video:'Video ',soon:'Video coming soon',soon2:'The video is on its way.',n:n=>n+(n===1?' record':' records'),more:n=>`See all ${n}`,yr:y=>y,
+find:'Search titles, speakers, notes',fAct:'Filter by activity',fTopic:'Filter by topic',all:'All',anyTopic:'All topics',hasV:'With video',count:n=>n+(n===1?' record':' records'),none:'Nothing found. Try another name or topic.',
+crew:'The crew: ',from:y=>`From the ${y} session`,see:y=>`See the ${y} session`,back:y=>`Back to ${y}`,watch:'Watch on YouTube',part:n=>`, part ${n}`,rec:'Notes from the day',same:'More on this topic',picks:"Editor's picks",pv:'Previous: ',nx:'Next: ',still:'video still',poster:'poster',serPoster:'series poster',
+q1:'What is the Pirate Ship?',a1:"Every place has its laws, and those laws deserve respect. But what if you board a ship and head out to sea? You have to do everything yourself, which is a bother, yet a slightly freer space opens up before you. The Pirate Ship is a place made for people who want to try something exciting.",
+q2:'What do you do on the Pirate Ship?',a2:"Plan whatever you want to do, then go and do it. Lingo Hook seized the lunch hour and created a chance for the Academy's visitors to meet its learners. Someone runs online meetups with learners in Indonesia. Someone else opens a flea market.",
+q3:'The Pirates So Far',acad:'The Academy'}};
+let L='ko';try{L=localStorage.getItem('lang')==='en'?'en':'ko'}catch(e){}
+const ql=new URLSearchParams(location.search).get('lang');if(ql==='en'||ql==='ko')L=ql;
+let t,S,TP,YR,SR,by,topic;
+const localize=()=>{const e=L==='en';t=T[L];
+S=SESSIONS.map(s=>{const x=e&&EN[s.id];return x?{...s,title:x.t,short:x.s||(s.short?x.t:undefined),who:x.w,role:x.r,lead:x.l,body:x.b||[],points:x.p,pick:s.pick.map((p,i)=>[p[0],x.k[i]||'']),refnote:x.n,link:s.link&&[x.a||s.link[0],s.link[1]],kind:EN_KIND[s.kind]||s.kind}:s});
+TP=TOPICS.map(o=>e?{...o,name:EN_TOPICS[o.id][0],note:EN_TOPICS[o.id][1]}:o);
+YR=YEARS.map(o=>e?{...o,name:EN_YEARS[o.y][0],note:EN_YEARS[o.y][1],crew:o.crew.replace('지수','Jisu')}:o);
+SR=SERIES.map(o=>e?{...o,name:EN_SERIES[o.id][0],note:EN_SERIES[o.id][1]}:o);
+by=new Map(S.map(s=>[s.id,s]));topic=new Map(TP.map(o=>[o.id,o]))};
 const vids=s=>PUB?s.v.filter(v=>!v[2]):s.v;
 const po=s=>!s.poster?null:(s.only||PUB&&s.t)?{f:s.poster+'-t',z:s.t}:{f:s.poster,z:s.size};
-const md=s=>+s.date.slice(5,7)+'월 '+ +s.date.slice(8)+'일',day=s=>s.date.slice(0,4)+'년 '+md(s);
-const mark=s=>vids(s).length?'영상 '+vids(s).map(v=>v[1])[0]:s.soon?'영상 준비 중':'';
-const fig=(s,lazy=1)=>{const p=po(s);return p?`<img src="p/${p.f}.jpg" width="${p.z[0]}" height="${p.z[1]}"${lazy?' loading="lazy"':''} alt="">`:`<span class="ty ${['','k','g'][SESSIONS.indexOf(s)%3]}"><b>${E(s.short||s.title)}</b><span>${E(s.who)}<br>${s.date.replace(/-/g,'. ')}</span></span>`};
+const MO='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const day=s=>{const [y,m,d]=s.date.split('-').map(Number);return L==='en'?`${MO[m-1]} ${d}, ${y}`:`${y}년 ${m}월 ${d}일`};
+const mark=s=>vids(s).length?t.video+vids(s)[0][1]:s.soon?t.soon:'';
+const actOf=s=>{const k=SESSIONS.find(o=>o.id===s.id).kind;return(ACTS.find(a=>a.kinds&&a.kinds.includes(k))||ACTS[0]).id};
+const fig=(s,lazy=1)=>{const p=po(s);return p?`<img src="p/${p.f}.jpg" width="${p.z[0]}" height="${p.z[1]}"${lazy?' loading="lazy"':''} alt="">`:`<span class="ty ${['','k','g'][S.indexOf(s)%3]}"><b>${E(s.short||s.title)}</b><span>${E(s.who)}<br>${s.date.replace(/-/g,'. ')}</span></span>`};
 const ra=s=>{const p=po(s);return p?(p.z[0]/p.z[1]).toFixed(3):.707};
-const card=s=>`<a class="card" style="--r:${ra(s)}" href="#${s.id}"><span class="po">${fig(s)}</span><h3>${E(s.short||s.title)}</h3><p>${E(s.who)}<br>${s.date.slice(0,4)}년${mark(s)?' · '+mark(s):''}</p></a>`;
+const card=s=>`<a class="card" style="--r:${ra(s)}" href="#${s.id}"><span class="po">${fig(s)}</span><h3>${E(s.short||s.title)}</h3><p>${E(s.who)}<br>${t.yr(s.date.slice(0,4))}${mark(s)?' · '+mark(s):''}</p></a>`;
 
-$('total').textContent=SESSIONS.length;
-const W=[['wwdc24','camp','popopo','swift','toss','access'],['calc','car','smart','startup','width','salmon','google'],['sail','muhan','resume','ride','surgery','biomed','tax']];
-$('wall').innerHTML=W.map(r=>`<div>${r.map(i=>by.get(i)).map(s=>`<a href="#${s.id}" style="--r:${ra(s)}" aria-label="${E(s.title)}">${fig(s,0)}</a>`).join('')}</div>`).join('');
+const car=$('car'),ends=()=>{$('pv').disabled=car.scrollLeft<8;$('nx').disabled=car.scrollLeft>car.scrollWidth-car.clientWidth-8};
+const slide=d=>{const w=car.querySelector('.tc').offsetWidth+16;car.scrollBy({left:d*Math.max(1,Math.floor(car.clientWidth/w)-1)*w,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('pv').onclick=()=>slide(-1);$('nx').onclick=()=>slide(1);car.addEventListener('scroll',ends,{passive:true});addEventListener('resize',ends);
+car.addEventListener('keydown',e=>{if(e.target===car&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();slide(e.key==='ArrowLeft'?-1:1)}});
 
-$('shelves').innerHTML=TOPICS.map(t=>`<div class="shelf"><div class="sh"><div><h2><a href="#topic-${t.id}">${E(t.name)}</a></h2><p class="dim">${E(t.note)}</p></div><div class="ar"><button data-d="-1" aria-label="${E(t.name)} 이전">‹</button><button data-d="1" aria-label="${E(t.name)} 다음">›</button></div></div><div class="row" tabindex="0" role="group" aria-label="${E(t.name)} 목록">${t.items.map(i=>card(by.get(i))).join('')}</div></div>`).join('');
-const slide=(r,d)=>r.scrollBy({left:d*r.clientWidth*.75,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-$('shelves').addEventListener('click',e=>{const b=e.target.closest('button');if(b)slide(b.closest('.shelf').querySelector('.row'),+b.dataset.d)});
-$('shelves').addEventListener('keydown',e=>{if(e.target.className==='row'&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();slide(e.target,e.key==='ArrowLeft'?-1:1)}});
-const arrows=()=>document.querySelectorAll('.shelf').forEach(s=>{const r=s.querySelector('.row');s.querySelector('.ar').hidden=r.scrollWidth<=r.clientWidth+4});
-addEventListener('resize',arrows);
-
-const inY=y=>SESSIONS.filter(s=>s.date.startsWith(y));
-$('route').innerHTML=`<svg viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><path d="M8 84C70 84 130 20 208 20S330 92 408 92S530 34 608 34S730 78 808 78S930 30 1000 6" fill="none" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke"/>${[[8,84],[208,20],[408,92],[608,34],[808,78]].map(([x,y])=>`<path d="M${x} ${y}h.01" stroke="#fff" stroke-width="17" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`).join('')}</svg>`+YEARS.map(y=>`<a href="#y${y.y}"><b>${y.y}</b><span><em>${E(y.name)}<br></em>${inY(y.y).length}개</span></a>`).join('');
-$('years').innerHTML=YEARS.map(y=>{const a=inY(y.y);return `<section class="yr" id="y${y.y}"><div class="yh"><strong>${y.y}</strong><div><h2>${E(y.name)}</h2><p>${E(y.note)}</p></div></div>${SERIES.filter(()=>y.y===2026).map(r=>`<div class="se"><figure><img src="p/${r.img}.jpg" loading="lazy" alt="${E(r.name)} 시리즈 포스터"><figcaption><b>${E(r.name)}</b><span class="dim">${E(r.note)}</span></figcaption></figure><ul>${a.filter(s=>s.series===r.id).map(s=>`<li><a href="#${s.id}"><small>${+s.date.slice(5,7)}. ${+s.date.slice(8)}.</small><b>${E(s.title)}</b><small>${mark(s)}</small><i>${E(s.who)}${s.role?', '+E(s.role):''}</i></a></li>`).join('')}</ul></div>`).join('')}<div class="gal"${y.y===2026?' style="padding-top:26px;border-top:1px solid var(--line)"':''}>${a.filter(s=>!s.series).map(card).join('')}</div>${y.crew?`<p class="crew">함께한 해적단: ${E(y.crew)}</p>`:''}</section>`}).join('');
-
-let f='';const F=[['','전체'],['video','영상 있음'],...TOPICS.map(t=>[t.id,t.name])];
+let f='',ac='';
 const list=()=>{const q=$('q').value.trim().toLowerCase();
-const r=SESSIONS.filter(s=>(!f||(f==='video'?vids(s).length:topic.get(f).items.includes(s.id)))&&[s.title,s.who,s.role,s.lead,s.kind,s.date.slice(0,4),...s.points].join(' ').toLowerCase().includes(q)).reverse();
-$('chips').innerHTML=F.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===f}">${n}</button>`).join('');
-$('count').textContent=r.length?r.length+'개의 기록':'찾는 기록이 없습니다. 다른 이름이나 주제로 찾아보세요.';
+const txt=s=>{const x=EN[s.id]||{},o=SESSIONS.find(o=>o.id===s.id);return[o.title,o.who,o.role,o.lead,o.kind,o.date.slice(0,4),...o.points,x.t,x.w,x.r,x.l,...(x.p||[])].join(' ').toLowerCase()};
+const r=S.filter(s=>(!ac||actOf(s)===ac)&&(!f||(f==='video'?vids(s).length:topic.get(f).items.includes(s.id)))&&txt(s).includes(q)).reverse();
+$('acts').innerHTML=[['',t.all],...ACTS.map(a=>[a.id,L==='en'?a.en:a.name])].map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===ac}">${E(n)}</button>`).join('');
+$('chips').innerHTML=[['',t.anyTopic],['video',t.hasV],...TP.map(o=>[o.id,o.name])].map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===f}">${E(n)}</button>`).join('');
+$('count').textContent=r.length?t.count(r.length):t.none;
 $('list').innerHTML=r.map(s=>`<a href="#${s.id}"><span class="dt">${s.date.replace(/-/g,'. ')}</span><b>${E(s.title)}</b><span class="wh">${E(s.who)}</span><span>${mark(s)}</span></a>`).join('')};
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){f=b.dataset.k;list();$('chips').querySelector(`[data-k="${f}"]`).focus()}});
-$('q').addEventListener('input',list);list();
+for(const id of ['acts','chips'])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b){const k=b.dataset.k;if(id==='acts')ac=k;else f=k;list();$(id).querySelector(`[data-k="${k}"]`).focus()}});
+$('q').addEventListener('input',list);
 
-const mini=(s,q)=>`<a href="#${s.id}"><span class="po" style="--r:${ra(s)}">${fig(s)}</span><span><h3>${E(s.short||s.title)}</h3><span class="dim">${E(s.who)} · ${s.date.slice(0,4)}년</span>${q?`<q>${E(q)}</q>`:''}</span></a>`;
-const frame=s=>{const o=by.get(s.ref);return o?`<div class="frame"><h2>${o.date.slice(0,4)}년 세션에서 옮겨 온 기록</h2><p class="dim">${E(s.refnote)}</p>${(o.body||[]).slice(1).map(b=>`<p>${E(b)}</p>`).join('')}<ul>${o.points.map(b=>`<li>${E(b)}</li>`).join('')}</ul><a class="btn o" href="#${o.id}">${o.date.slice(0,4)}년 세션 보기</a></div>`:''};
-const detail=s=>{const n=SESSIONS.indexOf(s),p=SESSIONS[n-1],x=SESSIONS[n+1],y=s.date.slice(0,4),im=s.extra?{f:s.extra}:po(s);
-const same=s.pick.length?null:TOPICS.find(t=>t.items.includes(s.id)),rel=s.pick.length?s.pick.map(([i,q])=>mini(by.get(i),q)):same?same.items.filter(i=>i!==s.id).slice(0,3).map(i=>mini(by.get(i))):[];
-const v=vids(s).map((v,i,a)=>PUB?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${v[0]}" title="${E(s.title)}" allow="encrypted-media;picture-in-picture" allowfullscreen></iframe></div>`:`<a class="play" href="https://youtu.be/${v[0]}"><span>▶ 유튜브에서 보기${a.length>1?' '+(i+1)+'부':''}</span><small>${v[1]}</small></a>`).join('');
-return `<div class="w dt1"><a class="back" href="#y${y}">${y}년 항로로</a><div class="dg${im?'':' n'}">${im?`<figure><img src="p/${im.f}.jpg" alt="${E(s.title)} ${im.f[0]==='v'&&im.f.length===12?'영상 화면':'포스터'}"></figure>`:''}<div class="t"><p class="dim">${E(s.series?SERIES[s.series-1].name:s.kind)}</p><h1>${E(s.title)}</h1><p>${E(s.who)}${s.role?', '+E(s.role):''}</p><p class="dim" style="margin-top:2px">${day(s)}</p>${v}<p class="lead">${E(s.lead)}</p>${(s.body||[]).map(b=>`<p>${E(b)}</p>`).join('')}${s.link?`<p><a href="${E(s.link[1])}">${E(s.link[0])}</a></p>`:''}${frame(s)}${s.soon?'<p class="dim">영상을 준비하고 있습니다.</p>':''}${s.points.length?`<div class="pts"><h2>이날의 기록</h2><ul>${s.points.map(b=>`<li>${E(b)}</li>`).join('')}</ul></div>`:''}<div class="tags">${TOPICS.filter(t=>t.items.includes(s.id)).map(t=>`<a class="btn o" href="#topic-${t.id}">${E(t.name)}</a>`).join('')}</div></div></div></div>
-${rel.length?`<section class="picks"><div class="w"><h2>${same?'같은 주제':'편집자의 추천'}</h2><div class="pk">${rel.join('')}</div></div></section>`:''}
-<div class="w next">${p?`<a href="#${p.id}">이전: ${E(p.short||p.title)}</a>`:''}${x?`<a href="#${x.id}">다음: ${E(x.short||x.title)}</a>`:''}</div>`};
-const tpage=t=>`<div class="w" style="padding-block:12px 72px"><a class="back" href="#topics">주제별</a><h1 style="font-size:clamp(34px,5vw,60px);margin:8px 0">${E(t.name)}</h1><p class="dim" style="margin-bottom:34px">${E(t.note)}</p><div class="gal">${t.items.map(i=>card(by.get(i))).join('')}</div></div>`;
+const render=()=>{localize();document.documentElement.lang=L;
+document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t[e.dataset.i]);
+$('nav').setAttribute('aria-label',t.menu);$('lang').textContent=L==='en'?'한국어':'English';$('lang').lang=L==='en'?'ko':'en';
+$('pv').setAttribute('aria-label',t.prev);$('nx').setAttribute('aria-label',t.next);car.setAttribute('aria-label',t.topicsList);
+$('q').placeholder=t.find;$('q').setAttribute('aria-label',t.find);$('acts').setAttribute('aria-label',t.fAct);$('chips').setAttribute('aria-label',t.fTopic);
+car.innerHTML=TP.map((o,i)=>`<article class="tc"><a class="im" href="#topic-${o.id}" tabindex="-1" aria-hidden="true">${fig(by.get(o.cover),i>4)}</a><a class="hd" href="#topic-${o.id}"><h2>${E(o.name)}</h2><p>${E(o.note)}</p></a><ul>${o.items.slice(0,3).map(i=>by.get(i)).map(s=>`<li><a href="#${s.id}"><b>${E(s.short||s.title)}</b><small>${vids(s).length?'▶ '+vids(s)[0][1]:t.yr(s.date.slice(0,4))}</small></a></li>`).join('')}</ul><a class="mo" href="#topic-${o.id}">${t.more(o.items.length)}</a></article>`).join('');
+const inY=y=>S.filter(s=>s.date.startsWith(y));
+$('route').innerHTML=`<svg viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><path d="M8 84C70 84 130 20 208 20S330 92 408 92S530 34 608 34S730 78 808 78S930 30 1000 6" fill="none" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke"/>${[[8,84],[208,20],[408,92],[608,34],[808,78]].map(([x,y])=>`<path d="M${x} ${y}h.01" stroke="#fff" stroke-width="17" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`).join('')}</svg>`+YR.map(y=>`<a href="#y${y.y}"><b>${y.y}</b><span><em>${E(y.name)}<br></em>${t.n(inY(y.y).length)}</span></a>`).join('');
+$('years').innerHTML=YR.map(y=>{const a=inY(y.y);return `<section class="yr" id="y${y.y}"><div class="yh"><strong>${y.y}</strong><div><h2>${E(y.name)}</h2><p>${E(y.note)}</p></div></div>${SR.filter(()=>y.y===2026).map(r=>`<div class="se"><figure><img src="p/${r.img}.jpg" loading="lazy" alt="${E(r.name)} ${t.serPoster}"><figcaption><b>${E(r.name)}</b><span class="dim">${E(r.note)}</span></figcaption></figure><ul>${a.filter(s=>s.series===r.id).map(s=>`<li><a href="#${s.id}"><small>${+s.date.slice(5,7)}. ${+s.date.slice(8)}.</small><b>${E(s.title)}</b><small>${mark(s)}</small><i>${E(s.who)}${s.role?', '+E(s.role):''}</i></a></li>`).join('')}</ul></div>`).join('')}<div class="gal"${y.y===2026?' style="padding-top:26px;border-top:1px solid var(--line)"':''}>${a.filter(s=>!s.series).map(card).join('')}</div>${y.crew?`<p class="crew">${t.crew}${E(y.crew)}</p>`:''}</section>`}).join('');
+$('crew').innerHTML=YR.filter(y=>y.crew).reverse().map(y=>`<div class="cy"><h4>${y.y}</h4><ul>${y.crew.split(', ').map(n=>`<li>${E(n)}</li>`).join('')}</ul></div>`).join('');
+list()};
 
-const base=document.title;let first=true;
-const go=()=>{const h=location.hash.slice(1),s=by.get(h),t=TOPICS.find(t=>'topic-'+t.id===h),o=s||t;
-$('home-view').hidden=!!o;$('page').hidden=!o;document.title=o?(o.short||o.title||o.name)+' | 해적선':base;
-if(o){$('page').innerHTML=s?detail(s):tpage(t);scrollTo(0,0);if(!first)$('page').focus({preventScroll:true})}
-else{$('page').innerHTML='';arrows();const e=/^(topics|voyage|all|y20\d\d)$/.test(h)&&$(h);if(e)e.scrollIntoView();else if(!first)scrollTo(0,0)}first=false};
-addEventListener('hashchange',go);go();
+const mini=(s,q)=>`<a href="#${s.id}"><span class="po" style="--r:${ra(s)}">${fig(s)}</span><span><h3>${E(s.short||s.title)}</h3><span class="dim">${E(s.who)} · ${t.yr(s.date.slice(0,4))}</span>${q?`<q>${E(q)}</q>`:''}</span></a>`;
+const frame=s=>{const o=by.get(s.ref),y=o&&o.date.slice(0,4);return o?`<div class="frame"><h2>${t.from(y)}</h2><p class="dim">${E(s.refnote)}</p>${(o.body||[]).slice(1).map(b=>`<p>${E(b)}</p>`).join('')}<ul>${o.points.map(b=>`<li>${E(b)}</li>`).join('')}</ul><a class="btn o" href="#${o.id}">${t.see(y)}</a></div>`:''};
+const detail=s=>{const n=S.indexOf(s),p=S[n-1],x=S[n+1],y=s.date.slice(0,4),im=s.extra?{f:s.extra}:po(s);
+const same=s.pick.length?null:TP.find(o=>o.items.includes(s.id)),rel=s.pick.length?s.pick.map(([i,q])=>mini(by.get(i),q)):same?same.items.filter(i=>i!==s.id).slice(0,3).map(i=>mini(by.get(i))):[];
+const v=vids(s).map((v,i,a)=>PUB?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${v[0]}" title="${E(s.title)}" allow="encrypted-media;picture-in-picture" allowfullscreen></iframe></div>`:`<a class="play" href="https://youtu.be/${v[0]}"><span>▶ ${t.watch}${a.length>1?t.part(i+1):''}</span><small>${v[1]}</small></a>`).join('');
+return `<div class="w dt1"><a class="back" href="#y${y}">${t.back(y)}</a><div class="dg${im?'':' n'}">${im?`<figure><img src="p/${im.f}.jpg" alt="${E(s.title)} ${im.f[0]==='v'&&im.f.length===12?t.still:t.poster}"></figure>`:''}<div class="t"><p class="dim">${E(s.series?SR[s.series-1].name:s.kind)}</p><h1>${E(s.title)}</h1><p>${E(s.who)}${s.role?', '+E(s.role):''}</p><p class="dim" style="margin-top:2px">${day(s)}</p>${v}<p class="lead">${E(s.lead)}</p>${(s.body||[]).map(b=>`<p>${E(b)}</p>`).join('')}${s.link?`<p><a href="${E(s.link[1])}">${E(s.link[0])}</a></p>`:''}${frame(s)}${s.soon?`<p class="dim">${t.soon2}</p>`:''}${s.points.length?`<div class="pts"><h2>${t.rec}</h2><ul>${s.points.map(b=>`<li>${E(b)}</li>`).join('')}</ul></div>`:''}<div class="tags">${TP.filter(o=>o.items.includes(s.id)).map(o=>`<a class="btn o" href="#topic-${o.id}">${E(o.name)}</a>`).join('')}</div></div></div></div>
+${rel.length?`<section class="picks"><div class="w"><h2>${same?t.same:t.picks}</h2><div class="pk">${rel.join('')}</div></div></section>`:''}
+<div class="w next">${p?`<a href="#${p.id}">${t.pv}${E(p.short||p.title)}</a>`:''}${x?`<a href="#${x.id}">${t.nx}${E(x.short||x.title)}</a>`:''}</div>`};
+const tpage=o=>`<div class="w" style="padding-block:12px 72px"><a class="back" href="#home">${t.nTopics}</a><h1 style="font-size:clamp(34px,5vw,60px);margin:8px 0">${E(o.name)}</h1><p class="dim" style="margin-bottom:34px">${E(o.note)}</p><div class="gal">${o.items.map(i=>card(by.get(i))).join('')}</div></div>`;
+
+let first=true;
+const go=keep=>{const h=location.hash.slice(1),s=by.get(h),o=s||TP.find(o=>'topic-'+o.id===h);
+const v=o?'page':/^(voyage|y20\d\d)$/.test(h)?'voyage':h==='all'||h==='about'?h:'home';
+document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!==v+'-view');$('page').hidden=!o;
+document.querySelectorAll('#nav a').forEach(a=>a.dataset.n===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+document.title=(o?(o.short||o.title||o.name)+' | ':v==='home'?'':t[{voyage:'nVoyage',all:'nAll',about:'nAbout'}[v]]+' | ')+t.ship;
+$('page').innerHTML=s?detail(s):o?tpage(o):'';if(v==='home')ends();
+if(keep!==true){const y=/^y20\d\d$/.test(h)&&$(h);if(y)y.scrollIntoView();else scrollTo(0,0);if(o&&!first)$('page').focus({preventScroll:true})}first=false};
+$('lang').onclick=()=>{L=L==='en'?'ko':'en';try{localStorage.setItem('lang',L)}catch(e){}
+try{const u=new URL(location.href);L==='en'?u.searchParams.set('lang','en'):u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}
+const y=scrollY,x=car.scrollLeft;render();go(true);car.scrollLeft=x;scrollTo(0,y)};
+addEventListener('hashchange',go);render();go();
 }</script></body></html>

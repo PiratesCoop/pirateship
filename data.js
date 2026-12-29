@@ -79,25 +79,32 @@ const SESSIONS = [
   {"id":"joy","title":"창업 Talk: 내 힘으로 첫 걸음 내딛기","who":"조이, 링고","role":"","date":"2026-12-04","kind":"런치세션","topics":["startup"],"poster":"","lead":"창업을 향한 첫걸음을 스스로 내딛는 이야기입니다.","body":["조이와 링고가 함께한 런치세션입니다."],"points":[],"v":[],"soon":1,"pick":[["tax","창업했다면 곧 만나게 될 세금 이야기입니다."],["macos","창업가를 위한 에이전틱 개발 강연입니다. 영상으로 볼 수 있습니다."]]}
 ];
 const TOPICS = [
-  {"id":"learner","name":"러너 스토리","note":"아카데미에 오기까지, 그리고 아카데미에서 만난 나","items":["devin","sonu","winter","runners","muhan","wwdc24","first","survive","junction","people"]},
-  {"id":"health","name":"헬스케어","note":"의료 현장과 소프트웨어가 만나는 자리","items":["surgery","biomed","smart","jihun","access","wearable","medapp","cho","alex","park","kim"]},
-  {"id":"ai","name":"AI와 일하는 법","note":"에이전트와 함께 만드는 사람들에게 듣다","items":["macos","agent","outsourcing","jason","upstage","english"]},
-  {"id":"iot","name":"IoT와 모빌리티","note":"화면 밖으로 나온 소프트웨어","items":["car","wearable","ride"]},
-  {"id":"wwdc","name":"WWDC와 스스챌","note":"도전한 사람과 다녀온 사람의 5년","items":["winter","wwdc26","jihun","wwdc25","wwdc24","wwdc23","winners","wwdc22"]},
-  {"id":"work","name":"커리어","note":"먼저 일해 본 사람들의 솔직한 이야기","items":["soi","google","kakao","width","resume","remember","david","worldwide","kyle","sendbird","go","johnny","lwe23","bizapple"]},
-  {"id":"swift","name":"Swift 깊이 보기","note":"매일 쓰는 도구를 한 겹 더","items":["swift","xcode","calc","community","spear","intl","ants","camp"]},
-  {"id":"design","name":"디자인과 기획","note":"보기 좋은 것에는 이유가 있다","items":["toss","design","folio","plan"]},
-  {"id":"startup","name":"창업","note":"내 힘으로 첫걸음을 내딛은 사람들","items":["startup","popopo","joy","tax","outsourcing","sungp"]},
-  {"id":"life","name":"먹고 노는 점심","note":"공부만 하러 모인 것은 아니니까","items":["salmon","party","night","sail","major","manito","boothday"]}
+  {"id":"learner","cover":"muhan","name":"러너 스토리","note":"아카데미에 오기까지, 그리고 아카데미에서 만난 나","items":["devin","sonu","winter","runners","muhan","wwdc24","first","survive","junction","people"]},
+  {"id":"health","cover":"surgery","name":"헬스케어","note":"의료 현장과 소프트웨어가 만나는 자리","items":["surgery","biomed","smart","jihun","access","wearable","medapp","cho","alex","park","kim"]},
+  {"id":"ai","cover":"jason","name":"AI와 일하는 법","note":"에이전트와 함께 만드는 사람들에게 듣다","items":["macos","agent","outsourcing","jason","upstage","english"]},
+  {"id":"iot","cover":"car","name":"IoT와 모빌리티","note":"화면 밖으로 나온 소프트웨어","items":["car","wearable","ride"]},
+  {"id":"wwdc","cover":"wwdc25","name":"WWDC와 스스챌","note":"도전한 사람과 다녀온 사람의 5년","items":["winter","wwdc26","jihun","wwdc25","wwdc24","wwdc23","winners","wwdc22"]},
+  {"id":"work","cover":"google","name":"커리어","note":"먼저 일해 본 사람들의 솔직한 이야기","items":["soi","google","kakao","width","resume","remember","david","worldwide","kyle","sendbird","go","johnny","lwe23","bizapple"]},
+  {"id":"swift","cover":"swift","name":"Swift 깊이 보기","note":"매일 쓰는 도구를 한 겹 더","items":["swift","xcode","calc","community","spear","intl","ants","camp"]},
+  {"id":"design","cover":"toss","name":"디자인과 기획","note":"보기 좋은 것에는 이유가 있다","items":["toss","design","folio","plan"]},
+  {"id":"startup","cover":"popopo","name":"창업","note":"내 힘으로 첫걸음을 내딛은 사람들","items":["startup","popopo","joy","tax","outsourcing","sungp"]},
+  {"id":"life","cover":"sail","name":"먹고 노는 점심","note":"공부만 하러 모인 것은 아니니까","items":["salmon","party","night","sail","major","manito","boothday"]}
 ];
 const YEARS = [
   {"y":2022,"name":"Tip Of The Day","note":"애플코리아 David Lim의 세션으로 문을 열었고, 3주 뒤 뱃저의 ‘과일 손질하기’와 함께 매주 열리는 Tip Of The Day가 시작됐습니다. 가을에는 전문가를 초대한 Lunch With Expert가 더해졌습니다.","crew":"Guell, Maeve, Milli, Yeni, Thina, Toby, Lawn, Hardy, Hyuckey, Raymond, Simon, Raven, Halogen, Hoaxer"},
-  {"y":2023,"name":"술과 연어, 그리고 사람들","note":"와인과 연어로 문을 열고 WWDC 리캡과 의료 앱 강연으로 이어졌습니다. 규모는 작았지만 끊기지 않은 해입니다.","crew":""},
+  {"y":2023,"name":"술과 연어, 그리고 사람들","note":"와인과 연어로 문을 열고 WWDC 리캡과 의료 앱 강연으로 이어졌습니다. 규모는 작았지만 끊기지 않은 해입니다.","crew":"Ung, Celan, Lauren, Yisak, Andrew, Pine, Ocean, Jeckmu, Grace, Claudia, Su, Day, Junyoo, Cyndi, Ssup, Oling, Jules"},
   {"y":2024,"name":"링고의 해적선","note":"기획, 운영, 기록, 포스터 팀을 갖춘 해적단이 꾸려졌습니다. 5월부터 11월까지 한 달도 거르지 않고 자리를 열었습니다.","crew":"Keenie, Rin, 지수, Hani, Yeni, Q, Pi, Nini, Lamyu, Joy, Teemo, Brooklyn, Rain, Terry, Sasha, Faker, Vision, Ramune, Hannah, Rad"},
-  {"y":2025,"name":"닻을 올리다","note":"출항 행사로 시작해 병원, 해외 개발자, 빅테크 엔지니어까지 만났습니다.","crew":""},
+  {"y":2025,"name":"닻을 올리다","note":"출항 행사로 시작해 병원, 해외 개발자, 빅테크 엔지니어까지 만났습니다.","crew":"Fine, Mini, Yeony, Dean, Libby, Monica, Cerin, Mumin"},
   {"y":2026,"name":"할 말이 있는 사람들","note":"러너의 인생 이야기 ‘얘들아 할 말이 있는데’와 전문가의 ‘여러분 할 말이 있어요’, 두 시리즈로 나뉘었습니다.","crew":"Lingo, Crystal, Devin, Eve, Hunchi, John, Kei, Lauren, Sano, Sonu, Soori, Yetii, Zuki"}
 ];
 const SERIES = [
   {"id":1,"name":"얘들아 할 말이 있는데","note":"러너와 아카데미 사람들이 점심시간에 자신의 이야기를 꺼내는 자리","img":"series-1"},
   {"id":2,"name":"여러분 할 말이 있어요","note":"여러 분야의 전문가를 초대해 듣고 묻는 자리","img":"series-2"}
+];
+
+// 활동 종류. 새로운 활동이 생기면 여기에 한 줄을 더하고, 세션의 kind에 같은 이름을 씁니다. 목록에 없는 kind는 런치세션으로 셉니다.
+const ACTS = [
+  {"id":"lunch","name":"런치세션","en":"Lunch sessions"},
+  {"id":"seminar","name":"세미나","en":"Seminars","kinds":["세미나"]},
+  {"id":"event","name":"행사","en":"Events","kinds":["행사"]}
 ];
