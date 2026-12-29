@@ -1,6 +1,6 @@
 # 해적선
 
-링고후크와 용감한 선원들의 이야기입니다. https://piratescoop.github.io/PirateShip-Website/
+링고후크와 용감한 선원들의 이야기입니다. https://piratescoop.github.io/pirateship/
 
 - `data.js`: 세션, 주제, 연도, 해적 명단
 - `data.en.js`: 영어 원고
