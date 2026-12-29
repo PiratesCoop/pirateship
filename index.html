@@ -127,7 +127,7 @@ nav{flex-wrap:wrap;align-items:center}#lang{min-height:44px;margin-left:10px;pad
 <script>{
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // 외부 공개 주소에서는 유튜브를 페이지 안에서 재생합니다.
-// 외부 공개 주소에서는 일부 공개 영상을 숨기고, 다른 곳의 이미지가 섞인 포스터는 제목 부분만 보여줍니다.
+// 외부 공개 주소에서는 다른 곳의 이미지가 섞인 포스터는 제목 부분만 보여줍니다.
 const PUB=/\.github\.io$/.test(location.hostname);
 const T={
 ko:{tag:'링고후크와 용감한 선원들의 이야기',nTopics:'주제별',nVoyage:'항로',nAll:'전체 기록',nAbout:'해적선 소개',menu:'주요 메뉴',ship:'해적선',coop:'포항SW개발협동조합',yt:'유튜브 해적협동조합',
@@ -153,7 +153,7 @@ TP=TOPICS.map(o=>e?{...o,name:EN_TOPICS[o.id][0],note:EN_TOPICS[o.id][1]}:o);
 YR=YEARS.map(o=>e?{...o,name:EN_YEARS[o.y][0],note:EN_YEARS[o.y][1],crew:EN_YEARS[o.y][2]}:o);
 SR=SERIES.map(o=>e?{...o,name:EN_SERIES[o.id][0],note:EN_SERIES[o.id][1]}:o);
 by=new Map(S.map(s=>[s.id,s]));topic=new Map(TP.map(o=>[o.id,o]))};
-const vids=s=>PUB?s.v.filter(v=>!v[2]):s.v;
+const vids=s=>PUB?s.v.filter(v=>v[2]!==1):s.v;
 const po=s=>!s.poster?null:(s.only||PUB&&s.t)?{f:s.poster+'-t',z:s.t}:{f:s.poster,z:s.size};
 const MO='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const day=s=>{const [y,m,d]=s.date.split('-').map(Number);return L==='en'?`${MO[m-1]} ${d}, ${y}`:`${y}년 ${m}월 ${d}일`};
@@ -195,7 +195,7 @@ const mini=(s,q)=>`<a href="#${s.id}"><span class="po" style="--r:${ra(s)}">${fi
 const frame=s=>{const o=by.get(s.ref),y=o&&o.date.slice(0,4);return o?`<div class="frame"><h2>${t.from(y)}</h2><p class="dim">${E(s.refnote)}</p>${(o.body||[]).slice(1).map(b=>`<p>${E(b)}</p>`).join('')}<ul>${o.points.map(b=>`<li>${E(b)}</li>`).join('')}</ul><a class="btn o" href="#${o.id}">${t.see(y)}</a></div>`:''};
 const detail=s=>{const n=S.indexOf(s),p=S[n-1],x=S[n+1],y=s.date.slice(0,4),im=s.extra?{f:s.extra}:po(s);
 const same=s.pick.length?null:TP.find(o=>o.items.includes(s.id)),rel=s.pick.length?s.pick.map(([i,q])=>mini(by.get(i),q)):same?same.items.filter(i=>i!==s.id).slice(0,3).map(i=>mini(by.get(i))):[];
-const v=vids(s).map((v,i,a)=>PUB?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${v[0]}" title="${E(s.title)}" allow="encrypted-media;picture-in-picture" allowfullscreen></iframe></div>`:`<a class="play" href="https://youtu.be/${v[0]}"><span>▶ ${t.watch}${a.length>1?t.part(i+1):''}</span><small>${v[1]}</small></a>`).join('');
+const v=vids(s).map((v,i,a)=>PUB&&v[2]!==2?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${v[0]}" title="${E(s.title)}" allow="encrypted-media;picture-in-picture" allowfullscreen></iframe></div>`:`<a class="play" href="https://youtu.be/${v[0]}"><span>▶ ${t.watch}${a.length>1?t.part(i+1):''}</span><small>${v[1]}</small></a>`).join('');
 return `<div class="w dt1"><a class="back" href="#y${y}">${t.back(y)}</a><div class="dg${im?'':' n'}">${im?`<figure><img src="p/${im.f}.jpg" alt="${E(s.title)} ${im.f[0]==='v'&&im.f.length===12?t.still:t.poster}"></figure>`:''}<div class="t"><p class="dim">${E(s.series?SR[s.series-1].name:s.kind)}</p><h1>${E(s.title)}</h1><p>${E(s.who)}${s.role?', '+E(s.role):''}</p><p class="dim" style="margin-top:2px">${day(s)}</p>${v}<p class="lead">${E(s.lead)}</p>${(s.body||[]).map(b=>`<p>${E(b)}</p>`).join('')}${s.link?`<p><a href="${E(s.link[1])}">${E(s.link[0])}</a></p>`:''}${frame(s)}${s.soon?`<p class="dim">${t.soon2}</p>`:''}${s.points.length?`<div class="pts"><h2>${t.rec}</h2><ul>${s.points.map(b=>`<li>${E(b)}</li>`).join('')}</ul></div>`:''}<div class="tags">${TP.filter(o=>o.items.includes(s.id)).map(o=>`<a class="btn o" href="#topic-${o.id}">${E(o.name)}</a>`).join('')}</div></div></div></div>
 ${rel.length?`<section class="picks"><div class="w"><h2>${same?t.same:t.picks}</h2><div class="pk">${rel.join('')}</div></div></section>`:''}
 <div class="w next">${p?`<a href="#${p.id}">${t.pv}${E(p.short||p.title)}</a>`:''}${x?`<a href="#${x.id}">${t.nx}${E(x.short||x.title)}</a>`:''}</div>`};
