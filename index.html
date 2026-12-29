@@ -150,7 +150,7 @@ let t,S,TP,YR,SR,by,topic;
 const localize=()=>{const e=L==='en';t=T[L];
 S=SESSIONS.map(s=>{const x=e&&EN[s.id];return x?{...s,title:x.t,short:x.s||(s.short?x.t:undefined),who:x.w,role:x.r,lead:x.l,body:x.b||[],points:x.p,pick:s.pick.map((p,i)=>[p[0],x.k[i]||'']),refnote:x.n,link:s.link&&[x.a||s.link[0],s.link[1]],kind:EN_KIND[s.kind]||s.kind}:s});
 TP=TOPICS.map(o=>e?{...o,name:EN_TOPICS[o.id][0],note:EN_TOPICS[o.id][1]}:o);
-YR=YEARS.map(o=>e?{...o,name:EN_YEARS[o.y][0],note:EN_YEARS[o.y][1],crew:o.crew.replace('지수','Jisu')}:o);
+YR=YEARS.map(o=>e?{...o,name:EN_YEARS[o.y][0],note:EN_YEARS[o.y][1],crew:EN_YEARS[o.y][2]}:o);
 SR=SERIES.map(o=>e?{...o,name:EN_SERIES[o.id][0],note:EN_SERIES[o.id][1]}:o);
 by=new Map(S.map(s=>[s.id,s]));topic=new Map(TP.map(o=>[o.id,o]))};
 const vids=s=>PUB?s.v.filter(v=>!v[2]):s.v;

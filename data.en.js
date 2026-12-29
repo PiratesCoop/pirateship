@@ -90,11 +90,11 @@ startup:["Startups","People who took the first step on their own"],
 life:["Lunch for Fun","We didn't gather only to study"]
 };
 const EN_YEARS = {
-2022:["Tip Of The Day","The year opened with a session by David Lim of Apple Korea. Three weeks later, Badger's fruit lesson launched the weekly Tip Of The Day. In autumn, Lunch With Expert began to bring in invited experts."],
-2023:["Wine, Salmon and People","It began with wine and salmon, then moved on to a WWDC recap and a talk on medical apps. A small year, but the line was never broken."],
-2024:["Lingo's Pirate Ship","A crew took shape, with teams for planning, operations, records and posters. From May to November, not a month went by without a session."],
-2025:["Anchors Aweigh","Starting with a launch party, the crew met people from hospitals, developers from abroad and engineers from big tech."],
-2026:["People with Something to Say","Two series: learners telling their life stories in \"Hey, I've Got Something to Say\", and experts in \"Everyone, I Have Something to Tell You\"."]
+2022:["Tip Of The Day","The year opened with a session by David Lim of Apple Korea. Three weeks later, Badger's fruit lesson launched the weekly Tip Of The Day. In autumn, Lunch With Expert began to bring in invited experts.","Guell, Maeve, Milli, Yeni, Thina, Toby, Lawn, Hardy, Hyuckey, Raymond, Simon, Raven, Halogen, Hoaxer"],
+2023:["Wine, Salmon and People","It began with wine and salmon, then moved on to a WWDC recap and a talk on medical apps. A small year, but the line was never broken.","Ung, Celan, Lauren, Yisak, Andrew, Pine, Ocean, Jeckmu, Grace, Claudia, Su, Day, Junyoo, Cyndi, Ssup, Oling, Jules"],
+2024:["Lingo's Pirate Ship","A crew took shape, with teams for planning, operations, records and posters. From May to November, not a month went by without a session.","Keenie, Rin, Jisu, Hani, Yeni, Q, Pi, Nini, Lamyu, Joy, Teemo, Brooklyn, Rain, Terry, Sasha, Faker, Vision, Ramune, Hannah, Rad"],
+2025:["Anchors Aweigh","Starting with a launch party, the crew met people from hospitals, developers from abroad and engineers from big tech.","Fine, Mini, Yeony, Dean, Libby, Monica, Cerin, Mumin"],
+2026:["People with Something to Say","Two series: learners telling their life stories in \"Hey, I've Got Something to Say\", and experts in \"Everyone, I Have Something to Tell You\".","Lingo, Crystal, Devin, Eve, Hunchi, John, Kei, Lauren, Sano, Sonu, Soori, Yetii, Zuki"]
 };
 const EN_SERIES = {
 1:["Hey, I've Got Something to Say","Learners and Academy people tell their own stories over lunch"],
