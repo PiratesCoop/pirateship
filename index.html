@@ -127,7 +127,6 @@ nav{flex-wrap:wrap;align-items:center}#lang{min-height:44px;margin-left:10px;pad
 <script>{
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // 외부 공개 주소에서는 유튜브를 페이지 안에서 재생합니다.
-// 외부 공개 주소에서는 다른 곳의 이미지가 섞인 포스터는 제목 부분만 보여줍니다.
 const PUB=/\.github\.io$/.test(location.hostname);
 const T={
 ko:{tag:'링고후크와 용감한 선원들의 이야기',nTopics:'주제별',nVoyage:'항로',nAll:'전체 기록',nAbout:'해적선 소개',menu:'주요 메뉴',ship:'해적선',coop:'포항SW개발협동조합',yt:'유튜브 해적협동조합',
@@ -154,7 +153,7 @@ YR=YEARS.map(o=>e?{...o,name:EN_YEARS[o.y][0],note:EN_YEARS[o.y][1],crew:EN_YEAR
 SR=SERIES.map(o=>e?{...o,name:EN_SERIES[o.id][0],note:EN_SERIES[o.id][1]}:o);
 by=new Map(S.map(s=>[s.id,s]));topic=new Map(TP.map(o=>[o.id,o]))};
 const vids=s=>PUB?s.v.filter(v=>v[2]!==1):s.v;
-const po=s=>!s.poster?null:(s.only||PUB&&s.t)?{f:s.poster+'-t',z:s.t}:{f:s.poster,z:s.size};
+const po=s=>s.poster?{f:s.poster,z:s.size}:null;
 const MO='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const day=s=>{const [y,m,d]=s.date.split('-').map(Number);return L==='en'?`${MO[m-1]} ${d}, ${y}`:`${y}년 ${m}월 ${d}일`};
 const mark=s=>vids(s).length?t.video+vids(s)[0][1]:s.soon?t.soon:'';
